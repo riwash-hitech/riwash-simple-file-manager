@@ -63,16 +63,29 @@ You can use the `@fileupload` component in any Blade view:
 <h3>File Upload Example</h3>
 
 {{-- Default --}}
-@fileupload
+<x-fileupload />
 
 {{-- Custom props --}}
-@fileupload([
-    'name' => 'profile_image',
-    'placeholder' => 'Upload Profile Image',
-    'previewWidth' => '150px'
-])
-
+<x-fileupload 
+    name="profile_image" 
+    placeholder="Upload Profile Image" 
+    previewWidth="150px" 
+/>
 @endsection
+
+
+ let activeInputId = null;
+
+    function openFileManager(inputId) {
+        activeInputId = inputId;
+
+        window.open(
+            "{{ route('file-manager.files') }}?input=" + inputId,
+            "FileManager",
+            "width=900,height=600",
+        );
+    }
+    
 ```
 
 **The component renders:**
