@@ -28,3 +28,85 @@ Perfect for projects where you need a modern file upload and selection interface
 
 ```bash
 composer require riwash/simple-file-manager
+
+2) Register Service Provider (if not auto-discovered):
+
+// config/app.php
+'providers' => [
+    // Other providers...
+    Riwash\SimpleFileManager\SimpleFileManagerServiceProvider::class,
+],
+
+
+3) Publish assets and views:
+
+php artisan vendor:publish --tag=public
+php artisan vendor:publish --tag=views 
+
+
+🛠 Usage
+1. Blade Component
+
+Use the @fileupload component in any Blade view:
+
+@extends('layouts.app')
+
+@section('content')
+
+<h3>File Upload Example</h3>
+
+{{-- Default --}}
+@fileupload
+
+{{-- Custom props --}}
+@fileupload([
+    'name' => 'profile_image',
+    'placeholder' => 'Upload Profile Image',
+    'previewWidth' => '150px'
+])
+
+@endsection
+
+
+The component will render:
+
+Input field
+
+Inline "Select File" button
+
+Image preview on the same line
+
+
+
+3. CKEditor Integration
+
+You can integrate with CKEditor for direct image insertion:
+
+CKEDITOR.replace('editor', {
+    height: 400,
+    filebrowserBrowseUrl: "{{ route('file-manager.files') }}",
+    filebrowserUploadUrl: "{{ route('file-manager.upload') }}?_token={{ csrf_token() }}",
+    filebrowserUploadMethod: 'form'
+});
+
+
+Opens the file manager popup
+
+Allows selecting/uploading images
+
+Works with multiple CKEditor instances
+
+
+
+4. File Storage
+
+All uploaded files are stored in:
+
+storage/app/public/file-manager
+
+
+Accessible via URL: Storage::url($path)
+
+You can publish assets for public access:
+
+php artisan storage:link
