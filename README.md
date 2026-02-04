@@ -1,12 +1,12 @@
-# Laravel Simple File Manager
 
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+# Laravel Riwash Simple File Manager
+
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)  
 [![Laravel Version](https://img.shields.io/badge/Laravel-9.x-green)](https://laravel.com/docs/9.x)
 
-A **lightweight and easy-to-use file manager package** for Laravel 9.  
-Supports **image/file upload**, **live preview**, **Blade component**, and **CKEditor integration**.  
+**Laravel Simple File Manager** is a lightweight and easy-to-use file manager package for **Laravel 9 +**.  
 
-Perfect for projects where you need a modern file upload and selection interface, like Unisharp File Manager.
+It supports **image and file upload**, **live previews**, **Blade components**, and **CKEditor integration**, making it ideal for projects that require a modern file upload and selection interface, similar to Unisharp File Manager.
 
 ---
 
@@ -15,7 +15,7 @@ Perfect for projects where you need a modern file upload and selection interface
 - Upload files and images to `storage/app/public/file-manager`  
 - Full **Blade component** for inline usage: `@fileupload`  
 - Modern **input + button inline layout**  
-- Image preview thumbnail  
+- Image preview thumbnails  
 - Compatible with **multiple Blade inputs**  
 - Easy **CKEditor integration**  
 - Fully customizable CSS  
@@ -24,31 +24,38 @@ Perfect for projects where you need a modern file upload and selection interface
 
 ## 📦 Installation
 
-1. **Clone the package inside your Laravel project** (or add via composer path):
+1. **Install the package via Composer:**
 
 ```bash
 composer require riwash/simple-file-manager
+```
 
-2) Register Service Provider (if not auto-discovered):
+2. **Register the Service Provider** (if not auto-discovered):
 
+```php
 // config/app.php
 'providers' => [
     // Other providers...
     Riwash\SimpleFileManager\SimpleFileManagerServiceProvider::class,
-],
+];
+```
 
+3. **Publish assets and views:**
 
-3) Publish assets and views:
-
+```bash
 php artisan vendor:publish --tag=public
-php artisan vendor:publish --tag=views 
+php artisan vendor:publish --tag=views
+```
 
+---
 
-🛠 Usage
-1. Blade Component
+## 🛠 Usage
 
-Use the @fileupload component in any Blade view:
+### 1. Blade Component
 
+You can use the `@fileupload` component in any Blade view:
+
+```blade
 @extends('layouts.app')
 
 @section('content')
@@ -66,47 +73,53 @@ Use the @fileupload component in any Blade view:
 ])
 
 @endsection
+```
 
+**The component renders:**
 
-The component will render:
+- Input field  
+- Inline **Select File** button  
+- Image preview on the same line  
 
-Input field
+---
 
-Inline "Select File" button
+### 2. CKEditor Integration
 
-Image preview on the same line
+Integrate the file manager with CKEditor to allow direct image insertion:
 
-
-
-3. CKEditor Integration
-
-You can integrate with CKEditor for direct image insertion:
-
+```javascript
 CKEDITOR.replace('editor', {
     height: 400,
     filebrowserBrowseUrl: "{{ route('file-manager.files') }}",
     filebrowserUploadUrl: "{{ route('file-manager.upload') }}?_token={{ csrf_token() }}",
     filebrowserUploadMethod: 'form'
 });
+```
 
+**Features:**
 
-Opens the file manager popup
+- Opens the file manager popup  
+- Allows selecting and uploading images  
+- Supports multiple CKEditor instances  
 
-Allows selecting/uploading images
+---
 
-Works with multiple CKEditor instances
+### 3. File Storage
 
+- All uploaded files are stored in:
 
-
-4. File Storage
-
-All uploaded files are stored in:
-
+```
 storage/app/public/file-manager
+```
 
+- Accessible via URL:
 
-Accessible via URL: Storage::url($path)
+```php
+Storage::url($path)
+```
 
-You can publish assets for public access:
+- Make files publicly accessible:
 
+```bash
 php artisan storage:link
+```
